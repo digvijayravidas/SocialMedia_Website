@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page - NC Social Media</title>
+    <link rel="stylesheet" href="style.css"> 
+    <script src="https://kit.fontawesome.com/957b903327.js" crossorigin="anonymous"></script>
+</head>
+<body data-app="profile">
+    
+    <nav>
+        <div class="nav-left">
+            <a href="index.html" class="logo-link" aria-label="Home"><img src="images/logo.png" class="logo" alt="Logo"></a>
+            <ul>
+                <li><img src="images/notification.png"></li>
+                <li><img src="images/inbox.png"></li>
+                <li><img src="images/video.png"></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="search-box">
+                <img src="images/search.png">
+                <input type="text" placeholder="Search..." >
+            </div>
+            <div class="nav-user-icon online" onClick="settingsMenuToggle()">
+                <img src="images/profile-picture.png">
+            </div>
+        </div>
+
+        <div class="settings-menu">
+            <div id="dark-btn">
+                <span></span>
+            </div>
+            <div class="setting-menu-inner">
+                 <div class="user-profile">
+                    <img src="images/profile-picture.png">
+                    <div>
+                        <p>Natinael Chufamo</p>
+                        <a href="profile.html">View Profile</a>
+                    </div>
+             </div>
+
+             <hr>
+
+             <div class="user-profile">
+                    <img src="images/feedback.png">
+                    <div>
+                        <p>Give feedback</p>
+                        <a href="#">Help us to improve our service.</a>
+                    </div>
+             </div>
+             <hr>
+              <div class="user-profile">
+                    <img src="images/setting.png">
+                    <div>
+                        <p> Settings </p>
+                        <a href="#">Manage Account</a>
+                    </div>
+             </div>
+             <hr>
+
+             <div class="setting-links">
+                <img src="images/setting.png" class="setting-icon">
+                <a href="#">Settings & Privacy <img src="images/arrow.png" width="10px"></a>
+             </div>
+               <div class="setting-links">
+                <img src="images/help.png" class="setting-icon">
+                <a href="#">Help & Support <img src="images/arrow.png" width="10px"></a>
+             </div>
+               <div class="setting-links">
+                <img src="images/display.png" class="setting-icon">
+                <a href="#">Display & Accessibility <img src="images/arrow.png" width="10px"></a>
+             </div>
+             <div class="setting-links">
+                <img src="images/logout.png" class="setting-icon">
+                <a href="#"> Logout <img src="images/arrow.png" width="10px"></a>
+             </div>
+            </div>
+ 
+        </div>
+    </nav>
+    <!-- Profile page -->
+     <div class="profile-container">
+        <img src="images/cover.png" class="cover-img" id="profile-cover" alt="">
+        <div class="profile-details">
+            <div class="pd-left">
+                <div class="pd-row">
+                    <img src="images/profile-picture.png" class="pd-image" id="profile-avatar" alt="">
+                    <div>
+                        <h3 id="profile-display-name">Natinael Chufamo</h3>
+                        <p id="profile-subline">120 Friends - 20 mutual</p>
+                        <img src="images/member-1.png" alt="member-1">
+                        <img src="images/member-2.png" alt="member-2">
+                        <img src="images/member-3.png" alt="member-3">
+                        <img src="images/member-4.png" alt="member-4">
+                    </div>
+                </div>
+            </div>
+            <div class="pd-right">
+                <button type="button" id="btn-follow" class="profile-follow-btn" style="display:none"><img src="images/add-friends.png" alt=""> Follow</button>
+                <button type="button"><img src="images/add-friends.png" alt=""> Friends</button>
+                <button type="button"><img src="images/message.png" alt=""> Message</button>
+                <br>
+                <a href="#" ><img src="images/more.png"></a>
+            </div>
+        </div>
+        <div class="profile-info">
+            <div class="info-col">
+               <div class="profile-intro">
+                    <h3>About me </h3>
+                <p class="intro-text" id="profile-bio-text">Hi ✋🏻 i,m Natinael a passionate full stack developer and currently, i'm 3rd year Software Engineering Student At Wachemo University.
+                    <img src="images/feeling.png" alt="">
+                </p>
+                <hr>
+                <ul id="profile-about-list">
+                    <li><img src="images/profile-job.png" alt="">Full Stack Developer.</li>
+                    <li><img src="images/profile-study.png" alt="">Studying at Wachemo University</li>
+                    <li><img src="images/profile-home.png" alt="">Lives in Addis Abeba, Ethiopia.</li>
+                    <li><img src="images/profile-location.png" alt="">From Hossaina, Ethiopia</li>
+                </ul>
+               </div> 
+               <div class="profile-intro">
+                <div class="title-box">
+                    <h3>Photos</h3>
+                    <a href="#">All Photos</a>
+                </div>
+                 <div class="photo-box">
+                     <div>  <img src="images/pic3.jpg"></div>
+                     <div>  <img src="images/pic-2.jpg"></div>
+                     <div>  <img src="images/pic-1.jpg"></div>
+                     <div>  <img src="images//pic-2.jpg"></div>
+                     <div>  <img src="images/pic-1.jpg"></div>
+                     <div>  <img src="images/pic3.jpg"></div>
+                 </div>
+                 
+               </div>
+                <div class="profile-intro">
+                <div class="title-box">
+                    <h3>Friends</h3>
+                    <a href="#">All Friends</a>
+                </div>
+                <p id="profile-friends-count">Friends</p>
+                 <div class="friends-box" id="profile-friends-box">
+                        <div><img src="images/member-2.png" alt=""><p>Joseph A</p></div>
+                        <div><img src="images/member-3.png" alt=""><p>Nahom T</p></div>
+                        <div><img src="images/picb-1.jpg" alt=""><p>Anthony E</p></div>
+                        <div><img src="images/member-6.png" alt=""><p>Michael A</p></div>
+                        <div><img src="images/member-5.png" alt=""><p>James Doe</p></div>
+                        <div><img src="images/member-1.png" alt=""><p>Edward M</p></div>
+                 </div>
+                 
+               </div>
+             </div>
+            <div class="post-col">
+                <div class="write-post-container">
+                <div class="user-profile">
+                    <img src="images/profile-picture.png">
+                    <div>
+                        <p>Natinael Chufamo</p>
+                        <small>Public <i class="fas fa-caret-down"></i></small>
+                    </div>
+                </div>
+                <div class="post-input-container">
+                    <textarea rows="3" placeholder="What's on your mind?"></textarea>
+                    <input type="text" id="post-image-url-profile" class="post-image-url-input" placeholder="(optional) image URL/Path or drag & drop" aria-label="Optional image URL or path">
+
+                <div class="add-post-links">
+                    <a href="#"><img src="images/live-video.png" alt="">Live Video</a>
+                    <a href="#"><img src="images/photo.png" alt=""> Photo / Video</a>
+                    <a href="#"><img src="images/feeling.png" alt="">Feeling / Activity</a>
+                </div>
+                <button type="button" class="publish-post-btn" id="btn-publish-post-profile">Post</button>
+                </div>
+            </div>
+
+            <div id="profile-posts-mount"></div>
+
+            </div>
+        </div>
+     </div>
+
+    <div class="footer">
+        <p>Copyright © 2026 NC Social. All rights reserved.</p>
+    </div>
+        <script src="script.js"></script>
+        <script src="social-app.js"></script>
+</body>
+</html>

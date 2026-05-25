@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in page — Social Media</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-card">
+        <h1>Sign in</h1>
+        <p class="auth-sub">Sign in with your email or username.</p>
+        <form id="login-form">
+            <label for="email">Email or username</label>
+            <input type="text" id="email" name="email" required autocomplete="username" placeholder="example@gmail.com or username">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+
+            <p class="auth-error" id="login-error" hidden></p>
+            <button type="submit" class="publish-post-btn auth-submit">Sign in</button>
+        </form>
+        <p class="auth-footer">No account? <a href="register.html">Register</a> · <a href="index.html">Home</a></p>
+    </div>
+    <script>
+        document.getElementById("login-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var err = document.getElementById("login-error");
+            err.hidden = true;
+            var email = document.getElementById("email").value.trim();
+            var password = document.getElementById("password").value;
+            fetch("/api/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email, password: password }),
+            })
+                .then(function (r) {
+                    return r.text().then(function (text) {
+                        var data = {};
+                        try {
+                            data = text ? JSON.parse(text) : {};
+                        } catch (ignore) {}
+                        if (!r.ok) throw new Error(data.error || r.statusText || "Login failed");
+                        return data;
+                    });
+                })
+                .then(function (data) {
+                    localStorage.setItem("social_token", data.token);
+                    window.location.href = "index.html";
+                })
+                .catch(function (x) {
+                    err.textContent = x.message;
+                    err.hidden = false;
+                });
+        });
+    </script>
+</body>
+</html>

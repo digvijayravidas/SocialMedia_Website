@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — NC Social Media</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <div class="auth-card">
+        <h1>Create account</h1>
+        <p class="auth-sub">Welcome , User</p>
+        <form id="register-form">
+            <label for="display_name">Display name</label>
+            <input type="text" id="display_name" name="display_name" required autocomplete="name">
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required autocomplete="username" pattern="[a-zA-Z0-9_]+" title="Letters, numbers, underscore">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required minlength="6" autocomplete="new-password">
+
+            <p class="auth-error" id="reg-error" hidden></p>
+            <button type="submit" class="publish-post-btn auth-submit">Register</button>
+        </form>
+        <p class="auth-footer">Already have an account? <a href="login.html">Sign in</a> · <a href="index.html">Home</a></p>
+    </div>
+    <script>
+        document.getElementById("register-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var err = document.getElementById("reg-error");
+            err.hidden = true;
+            var body = {
+                display_name: document.getElementById("display_name").value.trim(),
+                username: document.getElementById("username").value.trim(),
+                email: document.getElementById("email").value.trim(),
+                password: document.getElementById("password").value,
+            };
+            fetch("/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+            })
+                .then(function (r) {
+                    return r.text().then(function (text) {
+                        var data = {};
+                        try {
+                            data = text ? JSON.parse(text) : {};
+                        } catch (ignore) {}
+                        if (!r.ok) throw new Error(data.error || r.statusText || "Registration failed");
+                        return data;
+                    });
+                })
+                .then(function (data) {
+                    localStorage.setItem("social_token", data.token);
+                    window.location.href = "profile.html?id=" + data.user.id;
+                })
+                .catch(function (x) {
+                    err.textContent = x.message;
+                    err.hidden = false;
+                });
+        });
+    </script>
+</body>
+</html>
